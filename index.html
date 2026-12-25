@@ -1,1 +1,137 @@
-__PENDING__
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b1f">
+  <title>Studio Galassia · Trasforma lo studio in una galassia</title>
+  <meta name="description" content="Studio Galassia trasforma il tempo di studio in una galassia: scegli un pianeta, avvia il timer e a fine sessione il pianeta si aggiunge alla tua galassia.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='26' fill='%23f59e0b'/%3E%3Cellipse cx='50' cy='50' rx='45' ry='13' fill='none' stroke='%23fde68a' stroke-width='6' transform='rotate(-20 50 50)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="bl-planet" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ffe7b0"></stop>
+            <stop offset="55%" stop-color="#f59e0b"></stop>
+            <stop offset="100%" stop-color="#8a3b0a"></stop>
+          </radialGradient>
+          <clipPath id="bl-clip"><rect x="0" y="32" width="64" height="32" transform="rotate(-20 32 32)"></rect></clipPath>
+        </defs>
+        <ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="#fde68a" stroke-width="3.4" opacity=".9" transform="rotate(-20 32 32)"></ellipse>
+        <circle cx="32" cy="32" r="15" fill="url(#bl-planet)"></circle>
+        <g clip-path="url(#bl-clip)">
+          <ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="#fde68a" stroke-width="3.4" opacity=".9" transform="rotate(-20 32 32)"></ellipse>
+        </g>
+      </svg>
+      <div>
+        <h1>Studio Galassia</h1>
+        <p class="tagline">Ogni sessione di studio accende un nuovo pianeta.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card setup" aria-labelledby="setup-title">
+      <h2 id="setup-title"><span class="step" aria-hidden="true">1</span> Scegli materia e pianeta</h2>
+      <div class="field">
+        <span class="label" id="subject-label">Materia</span>
+        <div class="chips" id="subjects" role="radiogroup" aria-labelledby="subject-label"></div>
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <span class="label" id="planet-label">Pianeta</span>
+          <span class="picked" id="planet-picked">Ambra</span>
+        </div>
+        <div class="planets" id="planets" role="radiogroup" aria-labelledby="planet-label"></div>
+      </div>
+    </section>
+
+    <section class="card timer" aria-labelledby="timer-title">
+      <h2 id="timer-title"><span class="step" aria-hidden="true">2</span> Studia e accendi il pianeta</h2>
+      <div class="durations" id="durations" role="group" aria-label="Durata della sessione">
+        <button type="button" class="dur" data-minutes="15" aria-pressed="false">15 min</button>
+        <button type="button" class="dur" data-minutes="25" aria-pressed="true">25 min</button>
+        <button type="button" class="dur" data-minutes="45" aria-pressed="false">45 min</button>
+        <button type="button" class="dur" data-minutes="60" aria-pressed="false">60 min</button>
+      </div>
+      <div class="timer-wrap">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+          <circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="104" pathLength="100"></circle>
+        </svg>
+        <div class="timer-face">
+          <div class="timer-planet" id="timer-planet" aria-hidden="true"></div>
+          <div class="time" id="time-display" role="timer" aria-live="off">25:00</div>
+          <div class="timer-meta" id="timer-meta">Matematica · Ambra</div>
+        </div>
+      </div>
+      <div class="timer-actions">
+        <button type="button" id="btn-start" class="btn primary">Inizia sessione</button>
+        <button type="button" id="btn-pause" class="btn ghost" hidden>Pausa</button>
+        <button type="button" id="btn-cancel" class="btn ghost danger" hidden>Annulla</button>
+      </div>
+      <p class="hint" id="timer-hint">Il timer usa l'ora reale: resta preciso anche se cambi scheda.</p>
+    </section>
+
+    <section class="card galaxy" aria-labelledby="galaxy-title">
+      <div class="galaxy-head">
+        <h2 id="galaxy-title"><span class="step" aria-hidden="true">3</span> La tua galassia</h2>
+        <span class="galaxy-count" id="galaxy-count">0 pianeti</span>
+      </div>
+      <div class="galaxy-frame">
+        <svg id="galaxy-svg" viewBox="0 0 800 520" role="img" aria-label="La tua galassia è ancora vuota">
+          <defs>
+            <radialGradient id="g-space" cx="50%" cy="50%" r="75%">
+              <stop offset="0%" stop-color="#1b2350"></stop>
+              <stop offset="55%" stop-color="#0d1233"></stop>
+              <stop offset="100%" stop-color="#05081a"></stop>
+            </radialGradient>
+            <radialGradient id="g-nebula" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#7c6cf6" stop-opacity=".42"></stop>
+              <stop offset="45%" stop-color="#3b82f6" stop-opacity=".16"></stop>
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"></stop>
+            </radialGradient>
+            <radialGradient id="g-core" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff7d6" stop-opacity=".95"></stop>
+              <stop offset="25%" stop-color="#fcd34d" stop-opacity=".5"></stop>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="800" height="520" fill="url(#g-space)"></rect>
+          <g id="galaxy-stars"></g>
+          <ellipse cx="400" cy="260" rx="260" ry="150" fill="url(#g-nebula)"></ellipse>
+          <ellipse cx="400" cy="260" rx="120" ry="70" fill="url(#g-core)"></ellipse>
+          <g id="galaxy-planets"></g>
+        </svg>
+        <div class="galaxy-empty" id="galaxy-empty">
+          <strong>La tua galassia è ancora vuota.</strong>
+          <span>Completa la prima sessione di studio: il pianeta atterrerà qui.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card stats" aria-labelledby="stats-title">
+      <h2 id="stats-title">Le tue ore di studio</h2>
+      <div class="total-hours">
+        <span class="total-number" id="total-hours">0 min</span>
+        <span class="total-sub" id="total-sub">0 sessioni · 0 pianeti · 0,0 h</span>
+      </div>
+      <div class="subject-stats" id="subject-stats"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Studio Galassia · I tuoi dati restano solo su questo dispositivo.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

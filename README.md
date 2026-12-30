@@ -1,5 +1,7 @@
 # Studio Galassia
 
+**Sito online:** https://matthiasdantone-3ds.github.io/StudioGalassia/
+
 App web che trasforma il tempo di studio in una galassia. Scegli una materia e un pianeta, avvia il timer e, a fine sessione, il pianeta vola e si aggiunge alla tua galassia.
 
 ## Come funziona
